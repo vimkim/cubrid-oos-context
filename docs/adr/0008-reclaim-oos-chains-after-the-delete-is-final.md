@@ -1,7 +1,7 @@
 ---
 id: OOS-ADR-0008
 status: accepted
-last_updated: 2026-11-12
+last_updated: 2026-11-30
 jira_issues:
   - CBRD-27781
   - CBRD-27237
@@ -10,6 +10,8 @@ jira_issues:
 # Reclaim OOS chains only after the delete is final
 
 > **Amends** [OOS-CONTEXT.md](../../OOS-CONTEXT.md) §2 (chunk layout, identity checks, eager cleanup), §3 (UPDATE notification, REMOVE and eager roles), and §4 (recovery invariants, Vacuum + OOS, empty-page reclaim). **Supersedes** the commit-hook placement of `RVOOS_NOTIFY_VACUUM` and the LSA reclaim gate. **Amends [ADR-0006](0006-reject-pre-stamp-databases-at-boot.md)** for format changes made before the PR #7990 merge.
+>
+> **Amended by [ADR-0011](0011-reuse-emptied-pages-in-place.md) (accepted 2026-11-30).** The vacuum fast path is removed. The last sentence of decision 5 (the fast path stays) and consequence 7 (the reclaimer feeds the fast path) no longer hold: the reclaimer and vacuum deallocate no page, and a growth reuses an emptied page in place through the emptied-page set. The other decisions and consequences are unchanged.
 
 Proposed by the OOS owner on 2026-11-03, on the evidence of TLA+ design models. **Accepted 2026-11-05 by the team lead (confirmation reported by the OOS owner).** At confirmation the team lead chose A' over B3 for decision 2, and approved fail-stop as the error policy of the first implementation (decision 3) and the merge order below. This is technical approval of the design. It is not approval to merge the engine change or PR #7990; repository merge approval has not been given. The rules this ADR replaced, normative at context commit `281a940`, are kept in [design history](../reference/design-history.md#reclaim-before-adr-0008).
 
