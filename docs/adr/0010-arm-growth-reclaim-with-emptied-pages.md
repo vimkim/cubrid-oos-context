@@ -1,7 +1,7 @@
 ---
 id: OOS-ADR-0010
 status: accepted
-last_updated: 2026-11-09
+last_updated: 2026-11-30
 jira_issues:
   - CBRD-27925
   - CBRD-27872
@@ -10,6 +10,8 @@ jira_issues:
 # Arm growth-side reclaim with emptied pages, not chunk deletes
 
 > **Amends** [OOS-CONTEXT.md](../../OOS-CONTEXT.md) §4, the growth-gate sweep mechanism of the empty-page reclaim invariant, and the glossary term "Pending-delete counter". The invariant itself is unchanged: an OOS file reserves a new sector only when no safely reclaimable empty page exists ([ADR-0009](0009-reclaim-empty-pages-before-growth-not-while-idle.md) decision 2).
+>
+> **Amended by [ADR-0011](0011-reuse-emptied-pages-in-place.md) (accepted 2026-11-30).** Decision 3: a growth no longer reclaims a set member with the two-phase reclaim and `file_alloc`. It takes the member under a conditional WRITE latch and writes into it in place; no OOS data page is deallocated while its file lives, and the fast path is removed. Decision 4 and Consequence 1: a lap hands every empty page it finds to the set and stops when the set is full, so the laps after a restart or an overflow number about one per refill of the set, not one in total (ADR-0011 decision 9). The set, its entry points, the growth lock through `file_alloc`, and decisions 5 to 7 are unchanged.
 
 Proposed on 2026-11-05 for CBRD-27925 and CBRD-27872. Revised on 2026-11-09 after the growth arena: the owner chose this set as step 1 and in-place reuse as step 2 (see Follow-up). Accepted by the OOS owner on 2026-11-09 after the CBRD-27872 measurement met decision 7 (see Evidence).
 
@@ -60,7 +62,7 @@ A cursor-ordered sweep can be dodged: a write refills a page just before the cur
 
 ## Consequences
 
-1. Growth costs a check per page emptied since the last growth, plus a recheck of pages still latched by a rollback. The whole-file lap remains once per file after a restart or overflow.
+1. Growth costs a check per page emptied since the last growth, plus a recheck of pages still latched by a rollback. The whole-file lap remains once per file after a restart or overflow. *Amended by ADR-0011 decision 9 (2026-11-30):* with in-place reuse, a file can hold more empty pages than the set, so the lap hands the empty pages it finds to the set and stops when the set is full. After a restart or overflow, the laps number about one per refill of the set, ceil(E / (limit + 1)) for E empty pages that the set does not hold, and together walk the file about once.
 2. The rollback race closes: a page that is latched when checked stays in the set.
 3. The ADR-0008 obligation to re-supply fast-path candidates becomes an optimization. Without the fast path, the next growth still finds every emptied page in the set.
 4. Every path that empties an OOS data page must add it to the set. A path that does not strands that page until the next restart. Review and tests must cover each emptying site.

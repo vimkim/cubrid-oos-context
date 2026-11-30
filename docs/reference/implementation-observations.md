@@ -1,6 +1,6 @@
 # OOS implementation observations
 
-Last updated: 2026-11-19 (document modification).
+Last updated: 2026-11-30 (document modification).
 
 Read when comparing an engine/PR with requirements, diagnosing an issue, or checking progress. This file is **non-normative** and maintains one observation entry per issue. Required behavior remains in [OOS-CONTEXT.md](../../OOS-CONTEXT.md). Evidence dates/revisions below are independent of the modification date; reverify source/PR state or JIRA before making current claims. No snapshot establishes today's merge status.
 
@@ -44,6 +44,8 @@ Observation recorded 2026-08-28: PR #7617 head `8ba9b5398` implemented the accep
 The later identity repair refined touched-page candidates to actually emptied pages, once each; its report says reclaim gates/sweep/deallocation were unchanged. Read the [CBRD-26950 entry](#cbrd-26950-identity-stamp-repair) for that report's date/head. Neither snapshot proves today's integration state. ADR-0008 (accepted 2026-11-05) removed the LSA gate; its implementation status is in the [ADR-0008 entry](#adr-0008-reclaim-after-finality).
 
 Observation 2026-11-05 under [ADR-0009](../adr/0009-reclaim-empty-pages-before-growth-not-while-idle.md): CBRD-26659 testcases `churn_abort_retry`, `churn_insert_delete`, `churn_insert_update_delete`, `churn_restart`, and `snapshots_reclaim` (private-ex `tc/pr-8128`, disabled under `disabled/`) failed at engine `e3589ae42` and testcase `01df2600a` on a 20-second idle page-count drop, which ADR-0009 no longer requires. Their oracle is being changed to reuse before growth; no native run of the changed oracle exists yet. At `feature/oos-merge` `d52b1889e`, only `file_destroy` and the `file_create` failure path release a permanent file's sectors.
+
+Observation 2026-11-30 under [ADR-0011](../adr/0011-reuse-emptied-pages-in-place.md) (accepted that day): draft PR #8493 (CBRD-28281) head `5ab9901540` reuses emptied pages in place, removes the vacuum fast path, hands the empty pages a lap finds to the emptied-page set (`51c9de52fc`), and resumes the set scan after the last picked page (`e255bd9e46`). `develop` at `0a979baeaf` still has `oos_reclaim_empty_pages` and `oos_alloc_page_with_reclaim` (ADR-0010 with the fast path); until PR #8493 merges, that is a conformance gap, not the accepted rule. The PR's code review (finding U-1) measured, in a debug-build probe with the default set limit and 12,000 emptied pages, 7,904 laps in 12,000 growths before the handoff; the same debug-build probe after the handoff ran 2 laps. No release-build large-file timing, base against head, was measured. Evidence: `vimkim/my-cubrid-docs` `cbrd-28281/code-review-pr8493.md` (the 7,904-lap probe, at head `0d362998e8`) and `cbrd-28281/adr-0011-technical-verification.md`. The 2-lap figure comes from the post-fix rerun and is not in that report.
 
 ## CBRD-26831: Page enumeration
 
