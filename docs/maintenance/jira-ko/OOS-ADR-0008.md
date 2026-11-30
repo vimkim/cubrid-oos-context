@@ -2,10 +2,10 @@
 
 - **원제**: Reclaim OOS chains only after the delete is final
 - **상태**: `accepted`
-- **Last updated**: `2026-11-12`
-- **개정·대체 관계**: `OOS-CONTEXT.md` §2·§3·§4 및 `OOS-ADR-0006` 개정; 기존 커밋 훅 기반 `RVOOS_NOTIFY_VACUUM` 배치 및 LSA reclaim gate 대체
+- **Last updated**: `2026-11-30`
+- **개정·대체 관계**: `OOS-CONTEXT.md` §2·§3·§4 및 `OOS-ADR-0006` 개정; 기존 커밋 훅 기반 `RVOOS_NOTIFY_VACUUM` 배치 및 LSA reclaim gate 대체; `OOS-ADR-0011` (2026-11-30 채택)이 결정 5 끝 문장(vacuum fast path 유지)과 결과 7(reclaimer가 fast path에 빈 페이지 목록 전달)을 개정 — fast path는 제거되고, reclaimer와 vacuum은 페이지를 반환하지 않으며 성장이 빈 페이지 집합을 통해 제자리에서 재사용
 - **관련 CBRD**: [CBRD-27781](https://jira.cubrid.org/browse/CBRD-27781), [CBRD-27237](https://jira.cubrid.org/browse/CBRD-27237)
-- **원문(GitHub SoT)**: [docs/adr/0008-reclaim-oos-chains-after-the-delete-is-final.md](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0008-reclaim-oos-chains-after-the-delete-is-final.md) (기준 커밋 `139ec89`)
+- **원문(GitHub SoT)**: [docs/adr/0008-reclaim-oos-chains-after-the-delete-is-final.md](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0008-reclaim-oos-chains-after-the-delete-is-final.md) (기준 커밋 `71692d7`)
 
 ### 배경
 

@@ -3,9 +3,9 @@
 - **원제**: Reuse emptied OOS pages in place instead of deallocating them
 - **상태**: `accepted` (2026-11-30 OOS 오너가 [CBRD-28281](https://jira.cubrid.org/browse/CBRD-28281) 에서 채택, 구현 [PR #8493](https://github.com/CUBRID/cubrid/pull/8493))
 - **Last updated**: `2026-11-30`
-- **개정·대체 관계**: `OOS-ADR-0009` 결정 3(vacuum fast path 유지)과 `OOS-ADR-0010` 결정 3(2단계 반환 회수)·결정 4와 결과 1(재시작·오버플로 후 lap)을 개정; `OOS-CONTEXT.md` §4 성장 게이트·vacuum fast path 항목 개정. 2026-11-05 미팅의 fast path 유지 결정을 뒤집는다. 불변식("재사용 가능한 빈 페이지가 있으면 새 섹터를 예약하지 않는다")은 그대로다.
+- **개정·대체 관계**: `OOS-ADR-0008` 결정 5 끝 문장·결과 7(fast path 유지·공급), `OOS-ADR-0009` 결정 3(vacuum fast path 유지)과 `OOS-ADR-0010` 결정 3(2단계 반환 회수)·결정 4와 결과 1(재시작·오버플로 후 lap)을 개정; `OOS-CONTEXT.md` §4 성장 게이트·vacuum fast path 항목 개정. 2026-11-05 미팅의 fast path 유지 결정을 뒤집는다. 불변식("재사용 가능한 빈 페이지가 있으면 새 섹터를 예약하지 않는다")은 그대로다.
 - **관련 CBRD**: [CBRD-28281](https://jira.cubrid.org/browse/CBRD-28281), [CBRD-27925](https://jira.cubrid.org/browse/CBRD-27925), [CBRD-27872](https://jira.cubrid.org/browse/CBRD-27872)
-- **원문(GitHub SoT)**: [docs/adr/0011-reuse-emptied-pages-in-place.md](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0011-reuse-emptied-pages-in-place.md) (기준 커밋 `cbfca71`)
+- **원문(GitHub SoT)**: [docs/adr/0011-reuse-emptied-pages-in-place.md](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0011-reuse-emptied-pages-in-place.md) (기준 커밋 `71692d7`)
 
 ### 배경
 
