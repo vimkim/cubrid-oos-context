@@ -7,8 +7,8 @@
     "relates_epic": "CBRD-26978",
     "source_repo": "https://github.com/vimkim/cubrid-oos-context",
     "source_branch": "main",
-    "synced_commit": "139ec89",
-    "last_synced_at": "2026-11-23T18:20:09+09:00"
+    "synced_commit": "ee8c08e",
+    "last_synced_at": "2026-11-30T16:40:03+09:00"
   },
   "hub_description": {
     "source_files": [
@@ -16,11 +16,11 @@
       "CONTEXT.md"
     ],
     "source_sha256": {
-      "OOS-CONTEXT.md": "725aab43b04aa5bc85df375f40ef8c31c5ec73cb9c2c5352c0978ebb19bc351b",
+      "OOS-CONTEXT.md": "78b064fff2656dc6bde2812ad2853e2597e142b4f1b82482749822a4531e4198",
       "CONTEXT.md": "c2a9582984f0b7fb9c030396def958aef5c4123dff336dcb0b9eb916383cdcd7"
     },
     "ko_file": "docs/maintenance/jira-ko/hub-description.md",
-    "ko_sha256": "91c68a7c02e58694f5e022fe7b919c5bf64fe616dcee5c54777a26e56cbe0d60"
+    "ko_sha256": "d8a922b7c96ffd8906fec0f8a7758d26d35f526cce862752c077ad787ef40f2e"
   },
   "adrs": [
     {
@@ -135,10 +135,10 @@
       "id": "OOS-ADR-0009",
       "source_file": "docs/adr/0009-reclaim-empty-pages-before-growth-not-while-idle.md",
       "status": "accepted",
-      "last_updated": "2026-11-06",
-      "source_sha256": "3ac4d996ac434776ce5821a521ac08e538debb5de408bde6c3f12c63c42736a0",
+      "last_updated": "2026-11-30",
+      "source_sha256": "de66c7d69751570cb9c64697027b5aaf512d9bdc4f9f545e3fedd3ff942b33d6",
       "ko_file": "docs/maintenance/jira-ko/OOS-ADR-0009.md",
-      "ko_sha256": "5e976329dfe69a21e94138bd1cb31592d16b7b0b333166a8d58ab9c66a03b5ab",
+      "ko_sha256": "9369efe450bb1eb52d6d5c4436c15ebd7f5f294cdb0d94ee3e0b68ab6073560e",
       "comment_id": "4778958",
       "jira_issues": [
         "CBRD-27925",
@@ -149,10 +149,10 @@
       "id": "OOS-ADR-0010",
       "source_file": "docs/adr/0010-arm-growth-reclaim-with-emptied-pages.md",
       "status": "accepted",
-      "last_updated": "2026-11-09",
-      "source_sha256": "9d356390a55a4e05f0b0361730d2c9959903da1e17d6b29e38b884ff73d1fd16",
+      "last_updated": "2026-11-30",
+      "source_sha256": "a41474becc4b240469b6cc9c3bac23aa3b0f7d1897a278848011712deaba7054",
       "ko_file": "docs/maintenance/jira-ko/OOS-ADR-0010.md",
-      "ko_sha256": "51363f76b6d37497ce4089acbc6638cad8bb5c3de1610c686f80111da321dc0c",
+      "ko_sha256": "60b7405a21ce2de032bcec0a212ddaf8b5196946a824e161fb8a0665dd1b4b59",
       "comment_id": "4778959",
       "jira_issues": [
         "CBRD-27925",
@@ -162,11 +162,11 @@
     {
       "id": "OOS-ADR-0011",
       "source_file": "docs/adr/0011-reuse-emptied-pages-in-place.md",
-      "status": "proposed",
-      "last_updated": "2026-11-11",
-      "source_sha256": "0a90e470b6a3c84196405c9cb6b68d1b9e77b47c02790ad4b334fb8b08d57d4b",
+      "status": "accepted",
+      "last_updated": "2026-11-30",
+      "source_sha256": "2ab45b2b60806dd2f317064decbfad8d5f38de731e941f3e062c0dba5bf3f48f",
       "ko_file": "docs/maintenance/jira-ko/OOS-ADR-0011.md",
-      "ko_sha256": "e6a6ae8ee6519e5dec9ffcecf8d869c1009bdade8d8c91e138effdd3248c92fa",
+      "ko_sha256": "4bb25fa24b140161000032d7c1c80cf88a8268224956cd5d31c851bdfbcf32fe",
       "comment_id": "4778960",
       "jira_issues": [
         "CBRD-28281",
