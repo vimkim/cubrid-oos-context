@@ -8,7 +8,7 @@
 
 **이슈 수행 이유**: OOS 구현이 [PR #7990](https://github.com/CUBRID/cubrid/pull/7990) (`68a9c7766f`, 2026-11-19)으로 `develop` 에 병합되었고, 기존 15건의 CBRD 이슈와 외부 코드 리뷰([CBRD-26357](https://jira.cubrid.org/browse/CBRD-26357) 2026-11-19 댓글)가 `cubrid-oos-context` 명세를 기준으로 삼고 있다. 그러나 사내 공식 JIRA에는 해당 Spec과 `OOS-ADR` 목록·내용을 한눈에 볼 수 있는 공식 기준 이슈가 없다.
 
-**영향**: 동료 개발자와 리뷰어가 이슈·PR에서 `OOS-ADR-0008`, `OOS-ADR-0011` 같은 결정 식별자를 접할 때 JIRA 내부 검색만으로 배경과 확정 여부를 확인하기 어렵고, `accepted` 결정과 `proposed` 제안(`OOS-ADR-0011`)을 혼동할 위험이 있다.
+**영향**: 동료 개발자와 리뷰어가 이슈·PR에서 `OOS-ADR-0008`, `OOS-ADR-0011` 같은 결정 식별자를 접할 때 JIRA 내부 검색만으로 배경과 확정 여부를 확인하기 어렵고, `accepted` 결정과 `proposed` 제안을 혼동하거나 이미 개정된 결정(예: `OOS-ADR-0011` 이 개정한 `OOS-ADR-0009`·`0010`)을 그대로 인용할 위험이 있다.
 
 **이슈 수행 방안**: 확정된 운영 원칙에 따라 [vimkim/cubrid-oos-context](https://github.com/vimkim/cubrid-oos-context) (`main`)를 단일 원본(SoT)으로 유지하고, 본 이슈를 [CBRD-26357](https://jira.cubrid.org/browse/CBRD-26357) 의 `Sub-task` ([CBRD-26978](https://jira.cubrid.org/browse/CBRD-26978) 연계) 공식 단방향 동기화 허브로 운영한다. 본문에는 동기화 메타데이터·규범 명세 요약·`OOS-ADR` 마스터 인덱스 표(`Last updated` 포함)를 두고, 각 ADR의 상세 결정 요약은 `OOS-ADR-NNNN` 고정 댓글로 1:1 관리한다.
 
@@ -19,14 +19,14 @@
 ## Source of Truth and Sync Policy
 
 - **단일 원본(Source of Truth)**: [https://github.com/vimkim/cubrid-oos-context](https://github.com/vimkim/cubrid-oos-context) (`main`)
-- **동기화 기준 커밋**: `139ec89` (문서 최종 갱신일 `2026-11-19`)
+- **동기화 기준 커밋**: `cbfca71` (문서 최종 갱신일 `2026-11-30`)
 - **단방향 동기화 원칙**: 모든 Spec/ADR 수정은 GitHub `cubrid-oos-context` 에 먼저 반영하고, ADR이 추가되거나 수정될 때마다 본 JIRA 이슈의 마스터 인덱스 표와 해당 `OOS-ADR-NNNN` 댓글을 함께 갱신한다. 본 JIRA 본문이나 댓글을 원본보다 먼저 단독 수정하지 않는다.
 - **표준 식별자 규칙**: 사내 JIRA·PR·코드 리뷰에서는 각 결정을 `OOS-ADR-0001`~`OOS-ADR-0011` 형식으로 표기한다.
 - **구현과 규범의 구분**: 본 이슈에 정리된 확정 규범(`OOS-CONTEXT.md`, `accepted` ADR)은 요구 동작을 정의하며, 특정 엔진 커밋의 구현 여부나 버그 상태는 개별 CBRD 티켓과 소스를 기준으로 판단한다.
 
 ## Normative Specification Summary (OOS-CONTEXT.md)
 
-원문 전체: [OOS-CONTEXT.md](https://github.com/vimkim/cubrid-oos-context/blob/main/OOS-CONTEXT.md) (`2026-11-19`), 이력 용어: [CONTEXT.md](https://github.com/vimkim/cubrid-oos-context/blob/main/CONTEXT.md)
+원문 전체: [OOS-CONTEXT.md](https://github.com/vimkim/cubrid-oos-context/blob/main/OOS-CONTEXT.md) (`2026-11-30`), 이력 용어: [CONTEXT.md](https://github.com/vimkim/cubrid-oos-context/blob/main/CONTEXT.md)
 
 ### §1. 트리거·배치·거부 규칙
 
@@ -52,7 +52,7 @@
 
 - **복구와 복제 불변식**: 마스터의 물리 OOS OID를 복제본에 그대로 쓰지 않고 복제본이 자체 `oos_insert` 및 재사용 마커 보정으로 값 동등성을 유지한다. `DELETE` 는 MVCC 모드에서 스터브·체인을 보존하고, SA/비MVCC eager 경로만 커밋 시점에 회수 의도(reclaim intent)를 실행한다.
 - **확정 후 redo-only 회수 (`OOS-ADR-0008`)**: 청크 삭제(`RVOOS_DELETE`)에는 undo가 없다. REMOVE(sysop 커밋 후), UPDATE 알림(vacuum 소비 후), eager 정리(트랜잭션 커밋 후) 모두 회수 의도(`(OOS VFID, head OOS OID, head stamp)`)를 postpone으로 기록하고, 확정된 뒤에야 tail-first reclaimer가 redo-only로 삭제한다. 실패 시 fail-stop 정책으로 재시작 복구가 postpone을 재실행한다.
-- **성장 전 빈 페이지 회수 불변식 (`CBRD-26786`, `OOS-ADR-0009`, `OOS-ADR-0010`)**: 완전히 빈 OOS 데이터 페이지는 파일이 쓰기 없이 유휴 상태일 때 반환할 의무는 없으나, 새 섹터를 예약하기 전에는 반드시 회수·재사용해야 한다. 이를 위해 파일별 `emptied-page set` (`OOS_BESTSPACE_CACHE` bestspace mutex 보호, 성장 잠금과 연동)으로 빈 페이지를 추적해 `oos_alloc_page_with_reclaim` 에서 2단계 검증 후 회수하며, 재시작·오버플로로 집합이 불완전할 때는 sector-bitmap lap 1회로 복구한다.
+- **성장 전 빈 페이지 재사용 불변식 (`CBRD-26786`, `OOS-ADR-0009`, `OOS-ADR-0010`, `OOS-ADR-0011`)**: 완전히 빈 OOS 데이터 페이지는 새 섹터를 예약하기 전에 반드시 재사용해야 한다. `OOS-ADR-0011` (2026-11-30 채택)에 따라 vacuum fast path는 없으며, 빈 페이지는 파일이 살아 있는 동안 반환(`file_dealloc`)하지 않고 `file_destroy` 에서만 해제된다. 삭제로 빈 페이지는 bestspace 캐시가 아니라 파일별 `emptied-page set` (bestspace mutex 보호)에만 들어가고, 단일 성장 지점이 성장 잠금 아래에서 조건부 WRITE 래치로 검증한 뒤 **제자리에서** 쓴다(죽은 슬롯 때문에 공간이 부족하면 redo-only `RVPGBUF_NEW_PAGE` 로 재초기화). 재시작·집합 상한(4,096쪽) 초과·유실로 `unknown` 이면 lap이 저장된 커서부터 찾은 빈 페이지를 모두 집합에 넘기고, 집합이 가득 차면 다음 빈 페이지를 직접 가져가 커서로 저장한 뒤 멈춘다. lap은 집합을 다시 채울 때마다 약 1회, 합계로 파일을 약 한 번 훑는다.
 
 ### §5. 생명주기·TDE·11.5 릴리스 범위 및 용어
 
@@ -62,7 +62,7 @@
 
 ## Architecture Decision Records (OOS-ADR-0001 ~ OOS-ADR-0011)
 
-사내에서 각 결정을 인용할 때는 아래 `OOS-ADR-NNNN` 식별자를 사용한다. **주의**: `OOS-ADR-0001`~`0010` 만 현재 `accepted` 상태이며, `OOS-ADR-0011` 은 `proposed` 상태로서 확정 규범이 아니다.
+사내에서 각 결정을 인용할 때는 아래 `OOS-ADR-NNNN` 식별자를 사용한다. **주의**: `OOS-ADR-0001`~`0011` 모두 `accepted` 상태다. `OOS-ADR-0011` 은 2026-11-30 채택되어 `OOS-ADR-0009` 결정 3과 `OOS-ADR-0010` 결정 3·4를 개정했으므로, 이 결정들을 인용할 때는 개정 내용을 함께 확인한다. 채택은 설계 확정이며 구현 PR(`PR #8493`)의 병합 여부와 별개다.
 
 | ID | 상태 | Last updated | 제목 및 핵심 결정 | 개정·대체 관계 | 관련 CBRD | 원문(GitHub) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -74,9 +74,9 @@
 | `OOS-ADR-0006` | `accepted` | `2026-11-05` | 볼륨 헤더 `storage_format` 스탬프(1)로 부트 시 사전 스탬프 DB 거부 | `OOS-ADR-0005` 개정; `OOS-ADR-0008` 에 의해 병합 전 변경 리비전 1 유지 개정 | `CBRD-26357` | [0006](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0006-reject-pre-stamp-databases-at-boot.md) |
 | `OOS-ADR-0007` | `accepted` | `2026-10-27` | 유예된 CDC 회귀(`cbrd_27064`, `27075`)는 `develop` CI에서 빼고 QA 회귀에서만 실행 | `OOS-ADR-0005` 의 테스트 정책 일부 대체 | `CBRD-26939` | [0007](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0007-run-deferred-cdc-regressions-in-qa-regression-only.md) |
 | `OOS-ADR-0008` | `accepted` | `2026-11-12` | 삭제 확정 뒤에만 postpone·redo-only reclaimer(32B 링크 스탬프·fail-stop)로 체인 회수 | `OOS-CONTEXT.md` §2~§4·`OOS-ADR-0006` 개정, LSA gate 제거 | `CBRD-27781`, `CBRD-27237` | [0008](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0008-reclaim-oos-chains-after-the-delete-is-final.md) |
-| `OOS-ADR-0009` | `accepted` | `2026-11-06` | 빈 OOS 페이지는 유휴 시 반환하지 않고 다음 파일 성장 전에만 회수·재사용 보장 | `OOS-CONTEXT.md` §4 빈 페이지 불변식 개정 | `CBRD-27925`, `CBRD-26786` | [0009](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0009-reclaim-empty-pages-before-growth-not-while-idle.md) |
-| `OOS-ADR-0010` | `accepted` | `2026-11-09` | 청크 삭제 카운터 대신 파일별 `emptied-page set` 으로 성장 게이트 회수 트리거 | `OOS-CONTEXT.md` §4 성장 게이트 개정(`RVOOS_INSERT` 8B VFID undo 추가) | `CBRD-27925`, `CBRD-27872` | [0010](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0010-arm-growth-reclaim-with-emptied-pages.md) |
-| `OOS-ADR-0011` | `proposed` | `2026-11-11` | 빈 OOS 페이지를 dealloc/fast path 없이 제자리에서 재사용(미확정 제안) | 채택 시 `OOS-ADR-0009` 결정 3·`OOS-ADR-0010` 결정 3 개정 | `CBRD-28281`, `CBRD-27925` | [0011](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0011-reuse-emptied-pages-in-place.md) |
+| `OOS-ADR-0009` | `accepted` | `2026-11-30` | 빈 OOS 페이지는 유휴 시 반환하지 않고 다음 파일 성장 전에만 회수·재사용 보장 | `OOS-CONTEXT.md` §4 빈 페이지 불변식 개정; 결정 3(fast path 유지)은 `OOS-ADR-0011` 이 개정 | `CBRD-27925`, `CBRD-26786` | [0009](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0009-reclaim-empty-pages-before-growth-not-while-idle.md) |
+| `OOS-ADR-0010` | `accepted` | `2026-11-30` | 청크 삭제 카운터 대신 파일별 `emptied-page set` 으로 성장 게이트 회수 트리거 | `OOS-CONTEXT.md` §4 성장 게이트 개정(`RVOOS_INSERT` 8B VFID undo 추가); 결정 3·4와 결과 1은 `OOS-ADR-0011` 이 개정 | `CBRD-27925`, `CBRD-27872` | [0010](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0010-arm-growth-reclaim-with-emptied-pages.md) |
+| `OOS-ADR-0011` | `accepted` | `2026-11-30` | 빈 OOS 페이지를 dealloc/fast path 없이 제자리에서 재사용, lap은 찾은 빈 페이지를 집합에 넘겨 집합 재충전당 약 1회만 실행 | `OOS-ADR-0009` 결정 3·`OOS-ADR-0010` 결정 3·4·결과 1, `OOS-CONTEXT.md` §4 개정 | `CBRD-28281`, `CBRD-27925` | [0011](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0011-reuse-emptied-pages-in-place.md) |
 
 각 `OOS-ADR-NNNN` 의 상세 배경·검토한 대안·트레이드오프·결과 요약은 본 이슈의 `OOS-ADR-NNNN` 댓글로 1:1 동기화한다.
 
@@ -87,7 +87,7 @@
 | 문서 | Last updated | 역할 및 범위 | 주의사항 | 원문(GitHub) |
 | --- | --- | --- | --- | --- |
 | `design-history.md` | `2026-11-09` | M1 규칙, PG TOAST/MySQL 비교, ADR-0008 이전 회수 규칙, 유예된 최적화 논의 이력 | 이미 대체된 과거 규칙이 포함되므로 현재 규범으로 오인 금지 | [design-history.md](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/reference/design-history.md) |
-| `implementation-observations.md` | `2026-11-19` | 이슈별 구현·검증 관측 스냅샷(`CBRD-26950`, `27230`, `27237`, `28062`, `ADR-0008` 등) | 상당수가 `PR #7990` 병합 전 커밋 기준이므로 현재 상태는 코드·JIRA로 재확인 필요 | [implementation-observations.md](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/reference/implementation-observations.md) |
+| `implementation-observations.md` | `2026-11-30` | 이슈별 구현·검증 관측 스냅샷(`CBRD-26950`, `27230`, `27237`, `28062`, `ADR-0008`, `ADR-0011`/`PR #8493` 등) | 상당수가 `PR #7990` 병합 전 커밋 기준이므로 현재 상태는 코드·JIRA로 재확인 필요 | [implementation-observations.md](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/reference/implementation-observations.md) |
 | `test-recipes.md` | `2026-10-27` | `BIT VARYING` 테스트 패턴, demotion 계산 예시, 카테고리별 시나리오 | §9.6에 `bigone` 개정(2026-11-09 비시스템 클래스 거부) 이전 문구가 남아 있어 원본 보정 예정 | [test-recipes.md](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/reference/test-recipes.md) |
 
 ## Sync Maintenance and Related Work
@@ -102,6 +102,6 @@
 
 - [CBRD-26357](https://jira.cubrid.org/browse/CBRD-26357): OOS 도입 Epic (부모 이슈, `PR #7990` 병합 완료)
 - [CBRD-26978](https://jira.cubrid.org/browse/CBRD-26978): OOS TODO Epic (연계 후속 Epic)
-- [CBRD-28281](https://jira.cubrid.org/browse/CBRD-28281): `OOS-ADR-0011` (빈 페이지 제자리 재사용, `proposed`) 채택 여부 결정 이슈
+- [CBRD-28281](https://jira.cubrid.org/browse/CBRD-28281): `OOS-ADR-0011` (빈 페이지 제자리 재사용) 채택 이슈 — 2026-11-30 `accepted`, 구현 [PR #8493](https://github.com/CUBRID/cubrid/pull/8493)
 - [CBRD-26592](https://jira.cubrid.org/browse/CBRD-26592): 과거 M1 시점 PG TOAST vs OOS 스펙 비교표 (`Closed / Won't Fix`)
 - 핵심 설계 결정 연계 이슈: [CBRD-26950](https://jira.cubrid.org/browse/CBRD-26950), [CBRD-27230](https://jira.cubrid.org/browse/CBRD-27230), [CBRD-27781](https://jira.cubrid.org/browse/CBRD-27781), [CBRD-27925](https://jira.cubrid.org/browse/CBRD-27925), [CBRD-28062](https://jira.cubrid.org/browse/CBRD-28062)
