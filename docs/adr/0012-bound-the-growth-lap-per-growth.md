@@ -10,7 +10,7 @@ jira_issues:
 
 > **Amends** [ADR-0009](0009-reclaim-empty-pages-before-growth-not-while-idle.md) decision 2 (no new sector while a reusable empty page exists) and the sector check of its decision 4, and [ADR-0011](0011-reuse-emptied-pages-in-place.md) decision 9 and Consequence 8 (a lap walks until the set fills or the file ends). It amends [OOS-CONTEXT.md](../../OOS-CONTEXT.md) §4: the empty-page reclaim invariant, the growth gate, and "Lap for an unknown file".
 
-Accepted by the OOS owner on 2026-12-17 for CBRD-27872. The owner approved the direction on 2026-12-16 (a fixed budget per growth with a resumed cursor, and N = 512 as an internal constant) and the wording after the implementation was measured. PR #8493 (ADR-0011) merged on 2026-12-16; the implementation is engine commit `34018118e4` on top of it. Accepted design does not mean merged code.
+Accepted by the OOS owner on 2026-12-17 for CBRD-27872. The owner approved the direction on 2026-12-16 (a fixed budget per growth with a resumed cursor, and N = 512 as an internal constant) and the wording after the implementation was measured. PR #8493 (ADR-0011) merged on 2026-12-16; the implementation is engine commit `34018118e4` on top of it, in draft [PR #9299](https://github.com/CUBRID/cubrid/pull/9299). Accepted design does not mean merged code.
 
 ## Context
 
