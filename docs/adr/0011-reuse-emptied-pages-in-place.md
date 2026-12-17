@@ -1,7 +1,7 @@
 ---
 id: OOS-ADR-0011
 status: accepted
-last_updated: 2026-11-30
+last_updated: 2026-12-17
 jira_issues:
   - CBRD-28281
   - CBRD-27925
@@ -11,6 +11,8 @@ jira_issues:
 # Reuse emptied OOS pages in place instead of deallocating them
 
 > **Amends** [ADR-0008](0008-reclaim-oos-chains-after-the-delete-is-final.md) decision 5 (last sentence) and consequence 7 (the reclaimer feeds the vacuum fast path), [ADR-0009](0009-reclaim-empty-pages-before-growth-not-while-idle.md) decision 3 (keep the vacuum fast path) and [ADR-0010](0010-arm-growth-reclaim-with-emptied-pages.md) decision 3 (check set members with the two-phase reclaim). Decision 9 also amends the lap of ADR-0010 decision 4 and its Consequence 1 (one whole-file lap after a restart or overflow). It amends [OOS-CONTEXT.md](../../OOS-CONTEXT.md) §4: the growth gate and the vacuum fast path bullets. The invariant is unchanged: an OOS file reserves a new sector only when no reusable empty page exists ([ADR-0009](0009-reclaim-empty-pages-before-growth-not-while-idle.md) decision 2).
+>
+> **Amended by [ADR-0012](0012-bound-the-growth-lap-per-growth.md) (accepted 2026-12-17).** A growth of an unknown file checks at most 512 pages and the next growth resumes there, so the lap of decision 9 and Consequence 8 no longer walks until the set fills or the file ends. The invariant has a bounded exception while such a lap is in progress.
 
 Accepted by the OOS owner on 2026-11-30 for CBRD-28281, implemented by `CUBRID/cubrid` PR #8493. Acceptance reverses the decision of the 2026-11-05 meeting to keep the vacuum fast path (ADR-0009 decision 3). Accepted design does not mean merged code: PR #8493 was a draft at acceptance.
 

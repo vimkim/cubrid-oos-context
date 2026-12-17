@@ -5,7 +5,7 @@ This document defines the one-way synchronization procedure between this reposit
 ## Ownership and Naming Rules
 
 1. **GitHub SoT first:** Never edit JIRA ahead of this repository. Every Spec or ADR change is authored, reviewed, and committed here first.
-2. **Standard ADR identifier:** Refer to ADRs in JIRA, PRs, and reviews as `OOS-ADR-NNNN` (for example `OOS-ADR-0001` through `OOS-ADR-0011`).
+2. **Standard ADR identifier:** Refer to ADRs in JIRA, PRs, and reviews as `OOS-ADR-NNNN` (for example `OOS-ADR-0001` through `OOS-ADR-0012`).
 3. **ADR frontmatter:** Every file under `docs/adr/` begins with YAML frontmatter containing:
    - `id`: `OOS-ADR-NNNN`
    - `status`: `accepted` or `proposed` (or `superseded` if retired)

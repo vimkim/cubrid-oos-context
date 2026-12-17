@@ -1,7 +1,7 @@
 ---
 id: OOS-ADR-0009
 status: accepted
-last_updated: 2026-11-30
+last_updated: 2026-12-17
 jira_issues:
   - CBRD-27925
   - CBRD-26786
@@ -12,6 +12,8 @@ jira_issues:
 > **Amends** [OOS-CONTEXT.md](../../OOS-CONTEXT.md) §4, the empty-page reclaim invariant (CBRD-26786, accepted 2026-08-28). It removes the requirement that an emptied page is returned to the file manager while its OOS file receives no new allocation. The rule that a file reserves no new sector while a safely reclaimable empty page exists is unchanged.
 >
 > **Amended by [ADR-0011](0011-reuse-emptied-pages-in-place.md) (accepted 2026-11-30).** Decision 3 no longer holds: the vacuum fast path is removed, and an emptied page is never deallocated while its file lives. A growth reuses it in place, and the growth gate with the emptied-page set is the only mechanism. Decisions 1, 2, and 4 are unchanged.
+>
+> **Amended by [ADR-0012](0012-bound-the-growth-lap-per-growth.md) (accepted 2026-12-17).** Decision 2 holds in full for a file whose empty pages are known. While a lap is in progress after a restart or a set loss, the file can allocate a bounded number of pages, and expand for them, before the lap reaches every empty page. The sector check of decision 4 allows that one expansion; its page check is unchanged.
 
 Accepted by the OOS owner on 2026-11-05 for CBRD-27925, after an independent review of the reclaim scope that remains once ADR-0008 (reclaim after finality) is implemented found that the two sentences of the invariant contradict each other in practice.
 

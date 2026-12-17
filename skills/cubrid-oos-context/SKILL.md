@@ -99,7 +99,7 @@ If source and specification disagree, classify the difference as an implementati
 
 - Distinguish current implementation, accepted design, proposed work, known defect, and historical behavior.
 - Do not treat incomplete OOS implementations or temporary merge-readiness instrumentation as normative behavior.
-- Use the terminology and writing conventions from the context file. When citing OOS ADRs in JIRA, PRs, or reviews, use the standard `OOS-ADR-NNNN` identifier (for example `OOS-ADR-0001` through `OOS-ADR-0011`), state `accepted` vs `proposed` and `last_updated`, and link [CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315) when helpful for colleagues.
+- Use the terminology and writing conventions from the context file. When citing OOS ADRs in JIRA, PRs, or reviews, use the standard `OOS-ADR-NNNN` identifier (for example `OOS-ADR-0001` through `OOS-ADR-0012`), state `accepted` vs `proposed` and `last_updated`, and link [CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315) when helpful for colleagues.
 - Cite source functions, commits, tickets, or `OOS-ADR-NNNN` entries when they materially support a claim.
 - Do not describe an experimental or feature branch implementation as merged into `develop` without verification.
 - When asked to update OOS knowledge, edit the authoritative context repository (`cubrid-oos-context`) rather than adding facts to this loader or editing JIRA directly. After any Spec or ADR edit, follow `docs/maintenance/jira-sync.md` in `cubrid-oos-context`: run `scripts/check-jira-sync.py` and `scripts/render-jira-sync.py` to prepare JIRA sync dry-run payloads, and never run `cubrid-jira ... --yes` or `git push` without explicit user approval.

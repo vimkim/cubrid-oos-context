@@ -35,7 +35,7 @@ For review of the October 8 reorganization, read the [coverage and validation re
 ## Official JIRA Mirror & Sync Policy
 
 - **Single Source of Truth (SoT) and JIRA mirror:** This repository (`main` at `https://github.com/vimkim/cubrid-oos-context`) is the authoritative Source of Truth. The official company JIRA mirror is [CBRD-28315](https://jira.cubrid.org/browse/CBRD-28315) (Sub-task under [CBRD-26357](https://jira.cubrid.org/browse/CBRD-26357), related to [CBRD-26978](https://jira.cubrid.org/browse/CBRD-26978)). Never edit JIRA ahead of this repository; all Spec/ADR updates flow one way from GitHub SoT to JIRA.
-- **Standard ADR naming and dates:** Refer to ADRs in JIRA, PRs, and reviews as `OOS-ADR-NNNN` (for example `OOS-ADR-0001` through `OOS-ADR-0011`). Maintain `id`, `status`, `last_updated` (`YYYY-MM-DD`), and `jira_issues` in each ADR's YAML frontmatter; keep `last_updated` aligned with the ADR's substantive decision date rather than mechanical metadata sweeps.
+- **Standard ADR naming and dates:** Refer to ADRs in JIRA, PRs, and reviews as `OOS-ADR-NNNN` (for example `OOS-ADR-0001` through `OOS-ADR-0012`). Maintain `id`, `status`, `last_updated` (`YYYY-MM-DD`), and `jira_issues` in each ADR's YAML frontmatter; keep `last_updated` aligned with the ADR's substantive decision date rather than mechanical metadata sweeps.
 - **Sync workflow on Spec/ADR changes:** Whenever `OOS-CONTEXT.md`, `CONTEXT.md`, or `docs/adr/NNNN-*.md` is added or modified:
   1. Update the authoritative English document and its Korean JIRA summary under `docs/maintenance/jira-ko/`, then update `docs/maintenance/jira-sync-manifest.json` after review.
   2. Run `python3 scripts/check-jira-sync.py` to detect any drift between SoT files and the JIRA manifest.
