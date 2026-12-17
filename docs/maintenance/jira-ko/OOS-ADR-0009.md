@@ -2,10 +2,10 @@
 
 - **원제**: Reclaim empty OOS pages before growth, not while the file is idle
 - **상태**: `accepted`
-- **Last updated**: `2026-11-30`
-- **개정·대체 관계**: `OOS-CONTEXT.md` §4 빈 페이지 회수 불변식(`CBRD-26786`, 2026-08-28) 개정; `OOS-ADR-0011` (2026-11-30 채택)이 결정 3 개정 — vacuum fast path 제거, 빈 페이지는 파일이 살아 있는 동안 반환하지 않고 성장이 제자리에서 재사용
+- **Last updated**: `2026-12-17`
+- **개정·대체 관계**: `OOS-CONTEXT.md` §4 빈 페이지 회수 불변식(`CBRD-26786`, 2026-08-28) 개정; `OOS-ADR-0011` (2026-11-30 채택)이 결정 3 개정 — vacuum fast path 제거, 빈 페이지는 파일이 살아 있는 동안 반환하지 않고 성장이 제자리에서 재사용; `OOS-ADR-0012` (2026-12-17 채택)가 결정 2에 제한된 예외를 추가 — 재시작이나 집합 유실 뒤 lap이 끝나기 전에는 아직 찾지 못한 빈 페이지가 있어도 정해진 수의 페이지를 할당하고 확장을 한 번 할 수 있으며, 결정 4의 섹터 검사도 그 확장 한 번을 허용
 - **관련 CBRD**: [CBRD-27925](https://jira.cubrid.org/browse/CBRD-27925), [CBRD-26786](https://jira.cubrid.org/browse/CBRD-26786)
-- **원문(GitHub SoT)**: [docs/adr/0009-reclaim-empty-pages-before-growth-not-while-idle.md](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0009-reclaim-empty-pages-before-growth-not-while-idle.md) (기준 커밋 `cbfca71`)
+- **원문(GitHub SoT)**: [docs/adr/0009-reclaim-empty-pages-before-growth-not-while-idle.md](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0009-reclaim-empty-pages-before-growth-not-while-idle.md) (기준 커밋 `6c35ce2`)
 
 ### 배경
 

@@ -2,10 +2,10 @@
 
 - **원제**: Reuse emptied OOS pages in place instead of deallocating them
 - **상태**: `accepted` (2026-11-30 OOS 오너가 [CBRD-28281](https://jira.cubrid.org/browse/CBRD-28281) 에서 채택, 구현 [PR #8493](https://github.com/CUBRID/cubrid/pull/8493))
-- **Last updated**: `2026-11-30`
-- **개정·대체 관계**: `OOS-ADR-0008` 결정 5 끝 문장·결과 7(fast path 유지·공급), `OOS-ADR-0009` 결정 3(vacuum fast path 유지)과 `OOS-ADR-0010` 결정 3(2단계 반환 회수)·결정 4와 결과 1(재시작·오버플로 후 lap)을 개정; `OOS-CONTEXT.md` §4 성장 게이트·vacuum fast path 항목 개정. 2026-11-05 미팅의 fast path 유지 결정을 뒤집는다. 불변식("재사용 가능한 빈 페이지가 있으면 새 섹터를 예약하지 않는다")은 그대로다.
+- **Last updated**: `2026-12-17`
+- **개정·대체 관계**: `OOS-ADR-0008` 결정 5 끝 문장·결과 7(fast path 유지·공급), `OOS-ADR-0009` 결정 3(vacuum fast path 유지)과 `OOS-ADR-0010` 결정 3(2단계 반환 회수)·결정 4와 결과 1(재시작·오버플로 후 lap)을 개정; `OOS-CONTEXT.md` §4 성장 게이트·vacuum fast path 항목 개정. 2026-11-05 미팅의 fast path 유지 결정을 뒤집는다. 불변식("재사용 가능한 빈 페이지가 있으면 새 섹터를 예약하지 않는다")은 그대로다. `OOS-ADR-0012` (2026-12-17 채택)가 원문 결정 9와 결과 8을 개정해, `unknown` 파일의 성장 한 번은 최대 512쪽만 검사하고 다음 성장이 이어서 검사한다. 그 lap이 끝날 때까지 불변식에 제한된 예외가 있다.
 - **관련 CBRD**: [CBRD-28281](https://jira.cubrid.org/browse/CBRD-28281), [CBRD-27925](https://jira.cubrid.org/browse/CBRD-27925), [CBRD-27872](https://jira.cubrid.org/browse/CBRD-27872)
-- **원문(GitHub SoT)**: [docs/adr/0011-reuse-emptied-pages-in-place.md](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0011-reuse-emptied-pages-in-place.md) (기준 커밋 `71692d7`)
+- **원문(GitHub SoT)**: [docs/adr/0011-reuse-emptied-pages-in-place.md](https://github.com/vimkim/cubrid-oos-context/blob/main/docs/adr/0011-reuse-emptied-pages-in-place.md) (기준 커밋 `6c35ce2`)
 
 ### 배경
 
@@ -32,4 +32,4 @@
 
 - 로그·저장 포맷 변경 없이 DML 중 페이지 반납/할당 sysop과 fast path 배관 코드를 제거한다. 빈 페이지 재사용 비용은 조건부 WRITE fix와 소유 확인뿐이다.
 - 집합 상한 초과나 재시작 뒤 첫 성장들이 원문 결정 9의 lap 비용(합계 약 `ceil(E / (limit + 1))` 회)을 파일 성장 잠금 아래에서 부담하며, 같은 파일의 동시 성장은 lap을 기다린다.
-- `develop` 은 PR #8493 병합 전까지 `OOS-ADR-0010` (fast path 포함) 구현이며, 이는 확정 규범과의 구현 차이(conformance gap)로 취급한다.
+- PR #8493은 2026-12-16 `develop` 에 병합되었다(`71fa3bcf84`).

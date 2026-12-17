@@ -173,6 +173,19 @@
         "CBRD-27925",
         "CBRD-27872"
       ]
+    },
+    {
+      "id": "OOS-ADR-0012",
+      "source_file": "docs/adr/0012-bound-the-growth-lap-per-growth.md",
+      "status": "accepted",
+      "last_updated": "2026-12-17",
+      "source_sha256": "",
+      "ko_file": "docs/maintenance/jira-ko/OOS-ADR-0012.md",
+      "ko_sha256": "",
+      "comment_id": null,
+      "jira_issues": [
+        "CBRD-27872"
+      ]
     }
   ]
 }
